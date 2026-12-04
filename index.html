@@ -1,4 +1,3 @@
-<!-- INICIO PARTE 1 DE 5 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -423,8 +422,7 @@
       color: var(--muted);
       font-weight: 600;
     }
-<!-- FIN PARTE 1 DE 5 -->
-    <!-- INICIO PARTE 2 DE 5 -->
+
     /* Grid Marketplace 2 columnas en móvil */
     main {
       max-width: 1240px;
@@ -754,6 +752,23 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
+    }
+
+    .type-extra-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .type-extra-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .field {
@@ -1208,8 +1223,6 @@
     }
   </style>
 </head>
-<!-- FIN PARTE 2 DE 5 -->
-  <!-- INICIO PARTE 3 DE 5 -->
 <body>
 
   <header>
@@ -1252,7 +1265,7 @@
         <div id="bannerTitle" style="font-weight:800; font-size:0.96rem;">Publica gratis y vende directo por WhatsApp en toda Venezuela</div>
         <div id="bannerSub" style="font-size:0.8rem; opacity:0.9;">¿Tienes un negocio o quieres destacar tu anuncio arriba? Contáctanos.</div>
       </div>
-      <a id="bannerBtn" class="btn btn-publish" href="#publicar" onclick="event.preventDefault(); handleBannerClick();">Publicar ahora</a>
+      <a id="bannerBtn" class="btn btn-publish" href="https://wa.me/584163761467?text=Hola%2C%20quiero%20activar%20un%20Espacio%20Destacado%20en%20Plaza%20Libre%20Venezuela" target="_blank" rel="noopener" onclick="event.preventDefault(); handleBannerClick();">Publicar ahora</a>
     </div>
   </div>
 
@@ -1345,10 +1358,22 @@
       </div>
       <form onsubmit="submitListing(event)">
         <input type="hidden" id="editItemId" value="" />
+        <input type="hidden" id="pubLat" value="" />
+        <input type="hidden" id="pubLng" value="" />
 
-        <div class="field">
-          <label>Título de la publicación *</label>
-          <input id="pubTitle" type="text" maxlength="90" required placeholder="Ej. Moto Bera SBR 150 operativa o Repuestos en general" />
+        <div class="form-grid">
+          <div class="field">
+            <label>¿Qué deseas publicar? *</label>
+            <select id="pubPostType" onchange="togglePostTypeFields()" required>
+              <option value="articulo">Un artículo</option>
+              <option value="vehiculo">Un vehículo</option>
+              <option value="propiedad">Propiedades en ventas o alquiler</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Título de la publicación *</label>
+            <input id="pubTitle" type="text" maxlength="90" required placeholder="Ej. Moto Bera SBR 150 operativa o Repuestos en general" />
+          </div>
         </div>
 
         <div class="form-grid">
@@ -1356,13 +1381,58 @@
             <label>Categoría *</label>
             <select id="pubCategory" required></select>
           </div>
-          <div class="field">
+          <div class="field" id="pubConditionWrap">
             <label>Condición *</label>
             <select id="pubCondition" required>
               <option value="Nuevo">Nuevo</option>
               <option value="Usado - Como nuevo">Usado - Como nuevo</option>
               <option value="Usado">Usado</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Opciones específicas para Un vehículo -->
+        <div id="vehicleFieldsBox" class="type-extra-box" style="display:none;">
+          <div class="type-extra-title">Opciones del vehículo</div>
+          <div class="form-grid">
+            <div class="field" style="margin-bottom:0;">
+              <label>Marca y modelo</label>
+              <input id="pubVehModel" type="text" maxlength="60" placeholder="Ej. Toyota Corolla / Bera SBR" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Año</label>
+              <input id="pubVehYear" type="number" min="1950" max="2027" placeholder="Ej. 2016" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Kilometraje</label>
+              <input id="pubVehKm" type="text" maxlength="30" placeholder="Ej. 115.000 km" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Opciones específicas para Propiedades en ventas o alquiler -->
+        <div id="propertyFieldsBox" class="type-extra-box" style="display:none;">
+          <div class="type-extra-title">Opciones de propiedad</div>
+          <div class="form-grid">
+            <div class="field" style="margin-bottom:0;">
+              <label>Modalidad *</label>
+              <select id="pubPropOperation">
+                <option value="Venta">En venta</option>
+                <option value="Alquiler">En alquiler</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Habitaciones</label>
+              <input id="pubPropRooms" type="number" min="0" max="50" placeholder="Ej. 3" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Baños</label>
+              <input id="pubPropBaths" type="number" min="0" max="50" placeholder="Ej. 2" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Metraje (m²)</label>
+              <input id="pubPropArea" type="text" maxlength="25" placeholder="Ej. 180 m²" />
+            </div>
           </div>
         </div>
 
@@ -1398,7 +1468,14 @@
         <div class="form-grid">
           <div class="field">
             <label>Ubicación (Ciudad / Sector) *</label>
-            <input id="pubLocation" type="text" maxlength="60" required placeholder="Ej. Puerto Ordaz, Alta Vista" />
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input id="pubLocation" type="text" maxlength="90" required style="flex:1;" placeholder="Ej. Puerto Ordaz, Alta Vista" oninput="updateMapsPreviewLink()" />
+              <button type="button" class="btn btn-outline" style="padding:8px 10px; font-size:0.78rem; white-space:nowrap;" onclick="detectDefaultMapsLocation()">📍 Google Maps</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+              <span id="locStatusText" style="font-size:0.72rem; color:var(--muted);">Usa tu ubicación en Google Maps o escribe la que prefieras.</span>
+              <a id="pubMapsPreviewLink" href="#" target="_blank" rel="noopener" style="display:none; font-size:0.74rem; font-weight:700; color:var(--primary); text-decoration:none; white-space:nowrap;">Google Maps ↗</a>
+            </div>
           </div>
           <div class="field">
             <label>WhatsApp / Teléfono *</label>
@@ -1467,8 +1544,8 @@
         </div>
 
         <div class="field">
-          <label>Descripción *</label>
-          <textarea id="pubDesc" maxlength="800" required placeholder="Detalla estado, características, horario de atención o servicios..."></textarea>
+          <label>Descripción (opcional)</label>
+          <textarea id="pubDesc" maxlength="800" placeholder="Detalla estado, características, horario de atención o servicios (opcional)..."></textarea>
         </div>
 
         <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">
@@ -1551,8 +1628,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-<!-- FIN PARTE 3 DE 5 -->
- <!-- INICIO PARTE 4 DE 5 -->
+
   <script>
     const CATEGORIES = [
       "Todo",
@@ -1560,13 +1636,21 @@
       "Motos",
       "Repuestos y Accesorios",
       "Inmuebles y Alquileres",
+      "Casas y Apartamentos",
+      "Terrenos y Locales",
       "Teléfonos y Tablets",
       "Computación y Electrónica",
+      "Audio, TV y Cámaras",
+      "Juegos y Consolas",
       "Electrodomésticos y Línea Blanca",
       "Hogar y Muebles",
       "Moda, Ropa y Calzado",
+      "Salud y Belleza",
+      "Bebés y Niños",
+      "Mascotas",
       "Venta de Garaje",
       "Herramientas y Ferretería",
+      "Construcción y Materiales",
       "Deportes y Bicicletas",
       "Servicios",
       "Empleos y Otros"
@@ -1585,6 +1669,7 @@
 
     const ADMIN_SECRET = "23456";
     const IMGBB_API_KEY = "84eaa6938f532c7c7651501e815ff49c";
+    const FEATURED_WHATSAPP_DEFAULT = "https://wa.me/584163761467?text=" + encodeURIComponent("Hola, quiero activar un Espacio Destacado en Plaza Libre Venezuela");
 
     const PALABRAS_PROHIBIDAS = [
       "arma", "armas", "pistola", "revolver", "escopeta", "rifle", "municion", "bala", "balas",
@@ -1597,12 +1682,15 @@
     const DEFAULT_LISTINGS = [
       {
         id: "item-1",
+        postType: "articulo",
         title: "Laptop Lenovo ThinkPad Core i5 8GB RAM 256GB SSD",
         category: "Computación y Electrónica",
         condition: "Usado",
         priceType: "fixed",
         priceUsd: 240,
         location: "Puerto Ordaz",
+        lat: null,
+        lng: null,
         sellerType: "Particular",
         seller: "Carlos Mendoza",
         phone: "584148889900",
@@ -1616,6 +1704,7 @@
         ratingCount: 0,
         delivery: ["Entrega personal", "Envíos nacionales"],
         payment: ["Efectivo $", "Pago Móvil", "Zinli / Binance"],
+        extra: {},
         reviewReason: "",
         createdAt: Date.now() - 3600000 * 5,
         image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=70",
@@ -1632,9 +1721,23 @@
       title: "Publica gratis y vende directo por WhatsApp en toda Venezuela",
       sub: "¿Tienes un negocio o quieres destacar tu anuncio arriba? Contáctanos.",
       btnText: "Publicar ahora",
-      btnUrl: "",
+      btnUrl: FEATURED_WHATSAPP_DEFAULT,
       apkUrl: ""
     };
+
+    function loadBannerState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.BANNER) || "null");
+        if (!parsed) return { ...DEFAULT_BANNER };
+        const merged = { ...DEFAULT_BANNER, ...parsed };
+        if (!merged.btnUrl || !merged.btnUrl.trim()) {
+          merged.btnUrl = FEATURED_WHATSAPP_DEFAULT;
+        }
+        return merged;
+      } catch {
+        return { ...DEFAULT_BANNER };
+      }
+    }
 
     let state = {
       listings: loadListings(),
@@ -1642,7 +1745,7 @@
       reports: JSON.parse(localStorage.getItem(STORAGE_KEYS.REPORTS) || "[]"),
       recentSearches: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECENT_SEARCHES) || "[]"),
       votedAds: JSON.parse(localStorage.getItem(STORAGE_KEYS.VOTED_ADS) || "{}"),
-      banner: JSON.parse(localStorage.getItem(STORAGE_KEYS.BANNER) || "null") || { ...DEFAULT_BANNER },
+      banner: loadBannerState(),
       rate: parseFloat(localStorage.getItem(STORAGE_KEYS.RATE) || "45"),
       rateSource: "Manual",
       currency: "USD",
@@ -1704,6 +1807,17 @@
       return digits;
     }
 
+    function resolveBannerWhatsAppUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return FEATURED_WHATSAPP_DEFAULT;
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      const digits = normalizeWhatsappPhone(trimmed);
+      if (digits) {
+        return `https://wa.me/${digits}?text=${encodeURIComponent("Hola, quiero activar un Espacio Destacado en Plaza Libre Venezuela")}`;
+      }
+      return FEATURED_WHATSAPP_DEFAULT;
+    }
+
     function phonesMatch(p1, p2) {
       const a = normalizeWhatsappPhone(p1);
       const b = normalizeWhatsappPhone(p2);
@@ -1723,15 +1837,14 @@
     function renderBanner() {
       document.getElementById("bannerTitle").textContent = state.banner.title || DEFAULT_BANNER.title;
       document.getElementById("bannerSub").textContent = state.banner.sub || DEFAULT_BANNER.sub;
-      document.getElementById("bannerBtn").textContent = state.banner.btnText || DEFAULT_BANNER.btnText;
+      const btn = document.getElementById("bannerBtn");
+      btn.textContent = state.banner.btnText || DEFAULT_BANNER.btnText;
+      btn.href = resolveBannerWhatsAppUrl(state.banner.btnUrl);
     }
 
     function handleBannerClick() {
-      if (state.banner.btnUrl && state.banner.btnUrl.trim()) {
-        window.open(state.banner.btnUrl.trim(), "_blank", "noopener");
-      } else {
-        openPublishModal();
-      }
+      const targetUrl = resolveBannerWhatsAppUrl(state.banner.btnUrl);
+      window.open(targetUrl, "_blank", "noopener");
     }
 
     function handleApkDownload(e) {
@@ -1821,6 +1934,116 @@
         cssClass: "",
         shareLabel: `$${amount.toFixed(2)}`
       };
+    }
+
+    function buildGoogleMapsUrl(locationText, lat, lng) {
+      if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && !isNaN(Number(lat)) && !isNaN(Number(lng))) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${Number(lat)},${Number(lng)}`)}`;
+      }
+      if (locationText && String(locationText).trim()) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(locationText).trim())}`;
+      }
+      return "";
+    }
+
+    function updateMapsPreviewLink() {
+      const locInput = document.getElementById("pubLocation");
+      const latVal = document.getElementById("pubLat").value;
+      const lngVal = document.getElementById("pubLng").value;
+      const linkEl = document.getElementById("pubMapsPreviewLink");
+      if (!locInput || !linkEl) return;
+      const url = buildGoogleMapsUrl(locInput.value, latVal || null, lngVal || null);
+      if (url) {
+        linkEl.href = url;
+        linkEl.style.display = "inline";
+      } else {
+        linkEl.style.display = "none";
+      }
+    }
+
+    async function detectDefaultMapsLocation() {
+      const locInput = document.getElementById("pubLocation");
+      const latInput = document.getElementById("pubLat");
+      const lngInput = document.getElementById("pubLng");
+      const statusEl = document.getElementById("locStatusText");
+
+      if (!navigator.geolocation) {
+        showToast("Tu navegador no soporta geolocalización; escribe la ubicación que desees.");
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = "Obteniendo ubicación desde Google Maps...";
+      showToast("Buscando tu ubicación actual...");
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (latInput) latInput.value = String(lat);
+          if (lngInput) lngInput.value = String(lng);
+
+          let readableLoc = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,
+              { headers: { "Accept-Language": "es" } }
+            );
+            const data = await res.json();
+            const addr = data && data.address ? data.address : {};
+            const place =
+              addr.city ||
+              addr.town ||
+              addr.municipality ||
+              addr.village ||
+              addr.county ||
+              addr.state ||
+              "";
+            const sector = addr.suburb || addr.neighbourhood || addr.road || "";
+            if (place && sector && normalizarTexto(place) !== normalizarTexto(sector)) {
+              readableLoc = `${place}, ${sector}`;
+            } else if (place || sector) {
+              readableLoc = place || sector;
+            }
+          } catch {
+            // Conserva coordenadas si la consulta inversa no responde
+          }
+
+          if (locInput) locInput.value = readableLoc;
+          if (statusEl) {
+            statusEl.textContent = "Ubicación cargada desde Google Maps. Puedes editarla si deseas.";
+          }
+          updateMapsPreviewLink();
+          showToast("Ubicación cargada; puedes cambiarla a la que quieras.");
+        },
+        () => {
+          if (statusEl) {
+            statusEl.textContent = "No se pudo obtener ubicación automática. Escribe la que prefieras.";
+          }
+          showToast("No se obtuvo ubicación automática; escribe la que prefieras.");
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function togglePostTypeFields() {
+      const postType = document.getElementById("pubPostType").value;
+      const vehBox = document.getElementById("vehicleFieldsBox");
+      const propBox = document.getElementById("propertyFieldsBox");
+      const condWrap = document.getElementById("pubConditionWrap");
+      const condSelect = document.getElementById("pubCondition");
+
+      if (vehBox) vehBox.style.display = postType === "vehiculo" ? "block" : "none";
+      if (propBox) propBox.style.display = postType === "propiedad" ? "block" : "none";
+
+      if (condWrap && condSelect) {
+        if (postType === "propiedad") {
+          condWrap.style.display = "none";
+          condSelect.required = false;
+        } else {
+          condWrap.style.display = "flex";
+          condSelect.required = true;
+        }
+      }
     }
 
     function applySearch() {
@@ -1964,6 +2187,16 @@
       return list;
     }
 
+    function getBadgeLabel(item) {
+      if (item.postType === "propiedad" && item.extra && item.extra.operation) {
+        return item.extra.operation;
+      }
+      if (item.postType === "vehiculo" && item.extra && item.extra.year) {
+        return `${item.condition || "Usado"} · ${item.extra.year}`;
+      }
+      return item.condition || "Usado";
+    }
+
     function renderListings() {
       const grid = document.getElementById("listingsGrid");
       const empty = document.getElementById("emptyState");
@@ -2015,7 +2248,7 @@
             </div>
             <div class="meta">
               <span class="meta-loc">📍 ${escapeHtml(item.location || "")}</span>
-              <span class="condition-tag">${escapeHtml(item.condition || "Usado")}</span>
+              <span class="condition-tag">${escapeHtml(getBadgeLabel(item))}</span>
             </div>
           </div>
         `;
@@ -2172,9 +2405,22 @@
         document.getElementById("pubSubmitBtn").textContent = "Guardar cambios";
         document.getElementById("pubDeleteEditBtn").style.display = "inline-flex";
 
+        const postType = editItem.postType || "articulo";
+        document.getElementById("pubPostType").value = postType;
+        togglePostTypeFields();
+
         document.getElementById("pubTitle").value = editItem.title || "";
         document.getElementById("pubCategory").value = CATEGORIES.includes(editItem.category) ? editItem.category : CATEGORIES[1];
         document.getElementById("pubCondition").value = editItem.condition || "Usado";
+
+        const extra = editItem.extra || {};
+        document.getElementById("pubVehModel").value = extra.model || "";
+        document.getElementById("pubVehYear").value = extra.year || "";
+        document.getElementById("pubVehKm").value = extra.km || "";
+        document.getElementById("pubPropOperation").value = extra.operation || "Venta";
+        document.getElementById("pubPropRooms").value = extra.rooms || "";
+        document.getElementById("pubPropBaths").value = extra.baths || "";
+        document.getElementById("pubPropArea").value = extra.area || "";
 
         const pType = editItem.priceType || (Number(editItem.priceUsd) <= 0 ? "consult" : "fixed");
         document.getElementById("pubPriceType").value = pType;
@@ -2186,6 +2432,9 @@
         document.getElementById("pubSellerType").value = editItem.sellerType || "Particular";
         document.getElementById("pubSeller").value = editItem.seller || "";
         document.getElementById("pubLocation").value = editItem.location || "";
+        document.getElementById("pubLat").value = editItem.lat ?? "";
+        document.getElementById("pubLng").value = editItem.lng ?? "";
+        updateMapsPreviewLink();
         document.getElementById("pubPhone").value = editItem.phone || "";
         document.getElementById("pubPin").value = editItem.pin || "";
         document.getElementById("pubDesc").value = editItem.desc || "";
@@ -2202,19 +2451,24 @@
         });
       } else {
         document.getElementById("editItemId").value = "";
+        document.getElementById("pubLat").value = "";
+        document.getElementById("pubLng").value = "";
+        document.getElementById("locStatusText").textContent = "Usa tu ubicación en Google Maps o escribe la que prefieras.";
         document.getElementById("pubModalTitle").textContent = "Publicar en Plaza Libre Venezuela";
         document.getElementById("pubSubmitBtn").textContent = "Publicar ahora";
         document.getElementById("pubDeleteEditBtn").style.display = "none";
+        document.getElementById("pubPostType").value = "articulo";
+        togglePostTypeFields();
         document.getElementById("pubPriceType").value = "fixed";
         togglePriceInput();
+        updateMapsPreviewLink();
         state.photoSlots = [null, null, null, null, null];
         syncSlotPreviews();
       }
 
       document.getElementById("publishModal").classList.add("open");
     }
-<!-- FIN PARTE 4 DE 5 -->
-  <!-- INICIO PARTE 5 DE 5 (FINAL) -->
+
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
       if (id === "detailModal") {
@@ -2291,23 +2545,48 @@
       return "";
     }
 
+    function collectExtraFields(postType) {
+      if (postType === "vehiculo") {
+        return {
+          model: document.getElementById("pubVehModel").value.trim(),
+          year: document.getElementById("pubVehYear").value.trim(),
+          km: document.getElementById("pubVehKm").value.trim()
+        };
+      }
+      if (postType === "propiedad") {
+        return {
+          operation: document.getElementById("pubPropOperation").value || "Venta",
+          rooms: document.getElementById("pubPropRooms").value.trim(),
+          baths: document.getElementById("pubPropBaths").value.trim(),
+          area: document.getElementById("pubPropArea").value.trim()
+        };
+      }
+      return {};
+    }
+
     async function submitListing(e) {
       e.preventDefault();
       if (state.isPublishing) return;
 
       const editId = document.getElementById("editItemId").value.trim();
+      const postType = document.getElementById("pubPostType").value || "articulo";
       const title = document.getElementById("pubTitle").value.trim();
       const category = document.getElementById("pubCategory").value;
-      const condition = document.getElementById("pubCondition").value;
+      const condition = postType === "propiedad" ? "Inmueble" : document.getElementById("pubCondition").value;
       const priceType = document.getElementById("pubPriceType").value;
       const rawPrice = parseFloat(document.getElementById("pubPrice").value);
       const priceUsd = priceType === "fixed" ? rawPrice : 0;
       const sellerType = document.getElementById("pubSellerType").value;
       const seller = document.getElementById("pubSeller").value.trim();
       const location = document.getElementById("pubLocation").value.trim();
+      const rawLat = parseFloat(document.getElementById("pubLat").value);
+      const rawLng = parseFloat(document.getElementById("pubLng").value);
+      const lat = !isNaN(rawLat) ? rawLat : null;
+      const lng = !isNaN(rawLng) ? rawLng : null;
       const phone = normalizeWhatsappPhone(document.getElementById("pubPhone").value);
       const pin = document.getElementById("pubPin").value.trim();
       const desc = document.getElementById("pubDesc").value.trim();
+      const extra = collectExtraFields(postType);
 
       const delivery = Array.from(document.querySelectorAll('input[name="pubDelivery"]:checked')).map((el) => el.value);
       const payment = Array.from(document.querySelectorAll('input[name="pubPayment"]:checked')).map((el) => el.value);
@@ -2348,6 +2627,7 @@
           if (!existing) return;
 
           const updatedFields = {
+            postType,
             title,
             category,
             condition,
@@ -2356,10 +2636,13 @@
             sellerType,
             seller,
             location,
+            lat,
+            lng,
             phone,
             pin,
             delivery,
             payment,
+            extra,
             desc,
             image: imgs[0],
             images: imgs,
@@ -2382,6 +2665,7 @@
 
         const newItem = {
           id: "item-" + Date.now(),
+          postType,
           title,
           category,
           condition,
@@ -2389,6 +2673,8 @@
           priceUsd,
           sellerType,
           location,
+          lat,
+          lng,
           seller,
           phone,
           pin,
@@ -2401,6 +2687,7 @@
           ratingCount: 0,
           delivery,
           payment,
+          extra,
           reviewReason: motivoRevision,
           createdAt: Date.now(),
           image: imgs[0],
@@ -2481,6 +2768,22 @@
       showToast(`¡Gracias por tu calificación de ${score} ★!`);
     }
 
+    function buildExtraSpecsPills(item) {
+      const extra = item.extra || {};
+      const pills = [];
+      if (item.postType === "vehiculo") {
+        if (extra.model) pills.push(`<span class="info-pill">🚗 ${escapeHtml(extra.model)}</span>`);
+        if (extra.year) pills.push(`<span class="info-pill">📅 Año ${escapeHtml(extra.year)}</span>`);
+        if (extra.km) pills.push(`<span class="info-pill">🛣️ ${escapeHtml(extra.km)}</span>`);
+      } else if (item.postType === "propiedad") {
+        if (extra.operation) pills.push(`<span class="info-pill">🏠 ${escapeHtml(extra.operation)}</span>`);
+        if (extra.rooms) pills.push(`<span class="info-pill">🛏️ ${escapeHtml(extra.rooms)} hab.</span>`);
+        if (extra.baths) pills.push(`<span class="info-pill">🚿 ${escapeHtml(extra.baths)} baños</span>`);
+        if (extra.area) pills.push(`<span class="info-pill">📐 ${escapeHtml(extra.area)}</span>`);
+      }
+      return pills.join("");
+    }
+
     function openDetail(id) {
       const item = state.listings.find((x) => x.id === id);
       if (!item) return;
@@ -2517,8 +2820,10 @@
               .join("")}</div>`
           : "";
 
+      const extraPills = buildExtraSpecsPills(item);
       const deliveryPills = (item.delivery || []).map((d) => `<span class="info-pill">🚚 ${escapeHtml(d)}</span>`).join("");
       const paymentPills = (item.payment || []).map((pay) => `<span class="info-pill">💳 ${escapeHtml(pay)}</span>`).join("");
+      const mapsUrl = buildGoogleMapsUrl(item.location, item.lat, item.lng);
 
       const qaHtml =
         (item.questions || []).length === 0
@@ -2608,14 +2913,14 @@
             ${p.sub ? `<div class="price-alt">${p.sub}</div>` : ""}
           </div>
           <div style="text-align:right;">
-            <span class="condition-tag">${escapeHtml(item.condition)} · ${escapeHtml(item.category)}</span>
+            <span class="condition-tag">${escapeHtml(getBadgeLabel(item))} · ${escapeHtml(item.category)}</span>
             <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">🕒 ${timeAgo(item.createdAt)} · 👁 ${item.views} vistas</div>
           </div>
         </div>
 
-        <div class="info-pills">${deliveryPills}${paymentPills}</div>
+        <div class="info-pills">${extraPills}${deliveryPills}${paymentPills}</div>
 
-        <p style="margin-bottom:12px; color:#334155; white-space:pre-line;">${escapeHtml(item.desc)}</p>
+        ${item.desc ? `<p style="margin-bottom:12px; color:#334155; white-space:pre-line;">${escapeHtml(item.desc)}</p>` : ""}
 
         <div class="seller-box">
           <div>
@@ -2626,7 +2931,9 @@
               <span style="color:#B45309; font-size:0.8rem;">${stats.label}${stats.votes > 0 ? ` (${stats.votes})` : ""}</span>
             </div>
             <div style="font-size:0.78rem; color:var(--muted);">
-              📍 ${escapeHtml(item.location)} · ${stats.totalAds} ${stats.totalAds === 1 ? "publicación" : "publicaciones"}${stats.soldCount > 0 ? ` · ${stats.soldCount} vendidas` : ""}
+              📍 ${escapeHtml(item.location)}
+              ${mapsUrl ? ` · <a href="${mapsUrl}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; text-decoration:none;">Google Maps ↗</a>` : ""}
+              · ${stats.totalAds} ${stats.totalAds === 1 ? "publicación" : "publicaciones"}${stats.soldCount > 0 ? ` · ${stats.soldCount} vendidas` : ""}
             </div>
             ${voteStarsHtml}
           </div>
@@ -3018,8 +3325,8 @@
               <input id="adminBannerBtnText" type="text" value="${escapeHtml(state.banner.btnText)}" />
             </div>
             <div class="field">
-              <label>Enlace del botón (opcional, ej. https://wa.me/58...)</label>
-              <input id="adminBannerBtnUrl" type="text" value="${escapeHtml(state.banner.btnUrl)}" placeholder="Vacío = abre publicar" />
+              <label>Enlace del botón (WhatsApp o URL)</label>
+              <input id="adminBannerBtnUrl" type="text" value="${escapeHtml(state.banner.btnUrl)}" placeholder="https://wa.me/584163761467" />
             </div>
           </div>
           <div class="field">
@@ -3111,11 +3418,12 @@
     }
 
     async function saveAdminSettings() {
+      const rawUrl = document.getElementById("adminBannerBtnUrl").value.trim();
       state.banner = {
         title: document.getElementById("adminBannerTitle").value.trim() || DEFAULT_BANNER.title,
         sub: document.getElementById("adminBannerSub").value.trim() || DEFAULT_BANNER.sub,
         btnText: document.getElementById("adminBannerBtnText").value.trim() || DEFAULT_BANNER.btnText,
-        btnUrl: document.getElementById("adminBannerBtnUrl").value.trim(),
+        btnUrl: resolveBannerWhatsAppUrl(rawUrl),
         apkUrl: document.getElementById("adminApkUrl").value.trim()
       };
       localStorage.setItem(STORAGE_KEYS.BANNER, JSON.stringify(state.banner));
@@ -3181,12 +3489,15 @@
     window.guardarProductoFirestore = async function(item) {
       try {
         const docRef = await addDoc(collection(db, "productos"), {
+          postType: item.postType || "articulo",
           title: item.title || "",
           priceType: item.priceType || "fixed",
           priceUsd: Number(item.priceUsd || 0),
           category: item.category || "Todo",
           condition: item.condition || "Nuevo",
           location: item.location || "Puerto Ordaz",
+          lat: item.lat ?? null,
+          lng: item.lng ?? null,
           sellerType: item.sellerType || "Particular",
           seller: item.seller || "Particular",
           desc: item.desc || "",
@@ -3199,6 +3510,7 @@
           ratingCount: Number(item.ratingCount || 0),
           delivery: Array.isArray(item.delivery) ? item.delivery : [],
           payment: Array.isArray(item.payment) ? item.payment : [],
+          extra: item.extra || {},
           image: item.image || "",
           images: Array.isArray(item.images) ? item.images : [item.image || ""],
           featured: Boolean(item.featured),
@@ -3261,7 +3573,11 @@
       try {
         const snap = await getDoc(doc(db, "configuracion", "banner"));
         if (snap.exists() && typeof state !== "undefined") {
-          state.banner = { ...DEFAULT_BANNER, ...snap.data() };
+          const merged = { ...DEFAULT_BANNER, ...snap.data() };
+          if (!merged.btnUrl || !merged.btnUrl.trim()) {
+            merged.btnUrl = FEATURED_WHATSAPP_DEFAULT;
+          }
+          state.banner = merged;
           localStorage.setItem(STORAGE_KEYS.BANNER, JSON.stringify(state.banner));
           renderBanner();
         }
@@ -3312,12 +3628,15 @@
           const numPrice = Number(d.priceUsd ?? d.precio ?? 0);
           productosNube.push({
             id: dSnap.id,
+            postType: d.postType || "articulo",
             title: d.title || d.titulo || "Sin título",
             priceType: d.priceType || (numPrice <= 0 ? "consult" : "fixed"),
             priceUsd: numPrice,
             category: d.category || d.categoria || "Todo",
             condition: d.condition || d.condicion || "Nuevo",
             location: d.location || d.ciudad || "Puerto Ordaz",
+            lat: d.lat ?? null,
+            lng: d.lng ?? null,
             sellerType: d.sellerType || "Particular",
             seller: d.seller || d.vendedor || "Particular",
             desc: d.desc || d.description || d.descripcion || "",
@@ -3330,6 +3649,7 @@
             ratingCount: Number(d.ratingCount || 0),
             delivery: Array.isArray(d.delivery) ? d.delivery : [],
             payment: Array.isArray(d.payment) ? d.payment : [],
+            extra: d.extra || {},
             image: mainImg,
             images: imgsArr,
             featured: Boolean(d.featured),
@@ -3358,4 +3678,3 @@
   </script>
 </body>
 </html>
-<!-- FIN PARTE 5 DE 5 (FINAL) -->
