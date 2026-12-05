@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.plazalibrevenezuela.twa",
+        "sha256_cert_fingerprints": ["0A:05:F0:21:D4:83:77:83:B8:75:88:17:DB:A2:B1:D0:16:E4:3E:20:7B:74:F0:9F:07:BE:CB:5A:6D:98:33:43"]
+      }
+    }]
