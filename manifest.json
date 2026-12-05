@@ -1,9 +1,9 @@
 {
   "name": "Plaza Libre venezuela",
-  "short_name": "Plaza Libre ve",
+  "short_name": "Plaza Libre venezuela",
   "description": "Compra y venta directa en Venezuela",
-  "start_url": "/plaza-libre-venezuela/",
-  "scope": "/plaza-libre-venezuela/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#1E40AF",
   "theme_color": "#1E40AF",
